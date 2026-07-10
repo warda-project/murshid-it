@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مرشد — المساعد الذكي لمنهاج BTEC تكنولوجيا المعلومات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@300;400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#080b14;
+    --ink-2:#0d1220;
+    --panel:#121a2c;
+    --panel-2:#182541;
+    --line:rgba(140,180,255,0.12);
+    --line-strong:rgba(140,180,255,0.24);
+    --cyan:#28e6c8;
+    --cyan-dim:#28e6c855;
+    --amber:#ffb238;
+    --text:#eaf1fb;
+    --text-dim:#93a3c2;
+    --text-dim2:#5d6d8c;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, #14304a55, transparent 60%),
+      radial-gradient(900px 600px at 5% 10%, #1a1a3a55, transparent 55%),
+      var(--ink);
+    color:var(--text);
+    font-family:'Tajawal', sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--cyan); color:#03110e; }
+  a{color:inherit;}
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; direction:ltr; unicode-bidi:isolate; }
+  h1,h2,h3,.display{ font-family:'Cairo', sans-serif; font-weight:800; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
+
+  /* ===== Header ===== */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(8,11,20,0.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 28px; max-width:1180px; margin:0 auto; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-name{ font-size:22px; font-weight:900; }
+  .brand-sub{ font-size:11.5px; color:var(--text-dim2); font-family:'IBM Plex Mono',monospace; direction:ltr; letter-spacing:0.06em; }
+  .nav-links{ display:flex; gap:26px; font-size:14.5px; color:var(--text-dim); }
+  .nav-links a{ text-decoration:none; transition:color .2s; }
+  .nav-links a:hover{ color:var(--cyan); }
+  .grade-pill{
+    display:none;
+    align-items:center; gap:8px;
+    background:var(--panel-2); border:1px solid var(--line-strong);
+    padding:6px 14px; border-radius:100px; font-size:13px; color:var(--cyan);
+  }
+  .grade-pill.show{ display:flex; }
+  .grade-pill .dot{ width:6px;height:6px;border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan);}
+
+  /* ===== Logo mark ===== */
+  .logo-mark{ width:40px; height:40px; display:block; }
+
+  /* ===== Hero ===== */
+  .hero{ position:relative; padding:96px 0 60px; overflow:hidden; }
+  .circuit-bg{ position:absolute; inset:0; z-index:0; opacity:0.55; pointer-events:none; }
+  .hero-inner{ position:relative; z-index:2; text-align:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--cyan);
+    border:1px solid var(--line-strong); background:#0e1830a0; padding:7px 16px; border-radius:100px;
+    margin-bottom:28px; direction:ltr;
+  }
+  .eyebrow .dot{ width:6px;height:6px;border-radius:50%; background:var(--cyan); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1; box-shadow:0 0 0 0 var(--cyan-dim);} 50%{opacity:.5;} }
+  h1.hero-title{ font-size:clamp(40px,7vw,80px); line-height:1.05; margin:0 0 22px; }
+  h1.hero-title .accent{
+    background:linear-gradient(90deg, var(--cyan), #7dd8ff 60%, var(--amber));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{ font-size:clamp(16px,2vw,19px); color:var(--text-dim); max-width:640px; margin:0 auto 40px; }
+  .hero-ctas{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    font-family:'Tajawal',sans-serif; font-weight:700; font-size:15.5px;
+    padding:15px 30px; border-radius:100px; border:none; cursor:pointer;
+    transition:transform .18s, box-shadow .18s, background .18s; text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{ background:linear-gradient(95deg, var(--cyan), #22c1e0); color:#04140f; box-shadow:0 8px 30px -8px var(--cyan-dim); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 34px -10px var(--cyan-dim); }
+  .btn-ghost{ background:var(--panel-2); color:var(--text); border:1px solid var(--line-strong); }
+  .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); }
+
+  .stat-row{ display:flex; justify-content:center; gap:48px; margin-top:64px; flex-wrap:wrap; }
+  .stat{ text-align:center; }
+  .stat b{ display:block; font-family:'Cairo',sans-serif; font-size:30px; font-weight:900; color:var(--cyan); }
+  .stat span{ font-size:12.5px; color:var(--text-dim2); font-family:'IBM Plex Mono',monospace; direction:ltr; }
+
+  /* ===== Sections generic ===== */
+  section{ padding:90px 0; position:relative; }
+  .section-head{ text-align:center; margin-bottom:52px; }
+  .section-eyebrow{ font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:12.5px; letter-spacing:0.08em; direction:ltr; margin-bottom:14px; }
+  .section-head h2{ font-size:clamp(28px,4vw,42px); margin:0 0 14px; }
+  .section-head p{ color:var(--text-dim); max-width:560px; margin:0 auto; }
+
+  /* ===== Grade cards ===== */
+  .grade-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media(max-width:880px){ .grade-grid{ grid-template-columns:1fr; } }
+  .grade-card{
+    background:linear-gradient(160deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px 26px; cursor:pointer; transition:.25s; position:relative; overflow:hidden;
+    text-align:right;
+  }
+  .grade-card::before{
+    content:""; position:absolute; inset:0; opacity:0; transition:opacity .3s;
+    background:radial-gradient(220px 140px at 90% -10%, var(--cyan-dim), transparent 70%);
+  }
+  .grade-card:hover{ border-color:var(--line-strong); transform:translateY(-4px); }
+  .grade-card:hover::before{ opacity:1; }
+  .grade-card.active{ border-color:var(--cyan); box-shadow:0 0 0 1px var(--cyan) inset, 0 20px 50px -20px var(--cyan-dim); }
+  .grade-num{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--cyan);
+    display:flex; align-items:center; justify-content:space-between; direction:ltr; margin-bottom:18px;
+  }
+  .grade-card h3{ font-size:23px; margin:0 0 10px; position:relative; z-index:1; }
+  .grade-card p.desc{ color:var(--text-dim); font-size:14.5px; margin:0 0 20px; position:relative; z-index:1; }
+  .grade-meta{ display:flex; gap:18px; font-size:12.5px; color:var(--text-dim2); border-top:1px solid var(--line); padding-top:16px; position:relative; z-index:1; }
+  .grade-meta b{ color:var(--text); font-family:'IBM Plex Mono',monospace; font-size:14px; }
+
+  /* ===== Units strip ===== */
+  .units-panel{ display:none; }
+  .units-panel.show{ display:block; }
+  .units-scroller{ display:flex; gap:12px; overflow-x:auto; padding:6px 2px 18px; scrollbar-width:thin; }
+  .unit-chip{
+    flex:0 0 auto; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:14px 18px; cursor:pointer; transition:.2s; min-width:200px; max-width:230px;
+  }
+  .unit-chip:hover{ border-color:var(--cyan); background:var(--panel-2); }
+  .unit-chip .u-num{ font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:12px; direction:ltr; }
+  .unit-chip .u-title{ font-size:14px; margin-top:6px; color:var(--text); }
+
+  /* ===== Chat ===== */
+  .chat-shell{
+    background:linear-gradient(180deg, var(--panel), #0d1424);
+    border:1px solid var(--line); border-radius:24px;
+    max-width:820px; margin:0 auto; overflow:hidden;
+    box-shadow:0 40px 80px -40px #000a;
+  }
+  .chat-head{ display:flex; align-items:center; gap:12px; padding:20px 24px; border-bottom:1px solid var(--line); }
+  .chat-head .avatar{ width:38px; height:38px; }
+  .chat-head .who{ font-weight:700; font-size:15.5px; }
+  .chat-head .status{ font-size:12px; color:var(--cyan); font-family:'IBM Plex Mono',monospace; direction:ltr; }
+  .chat-body{ height:440px; overflow-y:auto; padding:24px; display:flex; flex-direction:column; gap:16px; }
+  .chat-body::-webkit-scrollbar{ width:6px; }
+  .chat-body::-webkit-scrollbar-thumb{ background:var(--line-strong); border-radius:10px; }
+  .msg{ display:flex; gap:10px; max-width:88%; animation:rise .3s ease; }
+  @keyframes rise{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .msg.user{ align-self:flex-end; flex-direction:row-reverse; }
+  .msg .bubble{ padding:13px 17px; border-radius:16px; font-size:15px; line-height:1.85; }
+  .msg.assistant .bubble{ background:var(--panel-2); border:1px solid var(--line); border-start-start-radius:4px; }
+  .msg.user .bubble{ background:linear-gradient(95deg,var(--cyan),#22c1e0); color:#04140f; font-weight:600; border-start-end-radius:4px; }
+  .msg .bubble p{ margin:0 0 10px; }
+  .msg .bubble p:last-child{ margin-bottom:0; }
+  .msg .bubble ul{ margin:8px 0; padding-inline-start:20px; }
+  .msg .bubble .src-tag{
+    display:inline-block; margin-top:10px; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:var(--amber); border:1px solid #ffb23855; padding:3px 9px; border-radius:100px; direction:ltr;
+  }
+  .typing{ display:flex; gap:5px; padding:6px 2px; }
+  .typing span{ width:7px; height:7px; border-radius:50%; background:var(--cyan); animation:bounce 1.2s infinite; }
+  .typing span:nth-child(2){ animation-delay:.15s; }
+  .typing span:nth-child(3){ animation-delay:.3s; }
+  @keyframes bounce{ 0%,60%,100%{ transform:translateY(0); opacity:.5;} 30%{ transform:translateY(-6px); opacity:1;} }
+
+  .chat-input-row{ border-top:1px solid var(--line); padding:16px 18px; display:flex; gap:10px; background:#0d1424; }
+  .chat-input-row textarea{
+    flex:1; resize:none; background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+    border-radius:14px; padding:13px 16px; font-family:'Tajawal',sans-serif; font-size:15px; max-height:120px;
+  }
+  .chat-input-row textarea:focus{ border-color:var(--cyan); outline:none; }
+  .send-btn{
+    width:52px; height:52px; border-radius:14px; border:none; background:linear-gradient(135deg,var(--cyan),#22c1e0);
+    color:#04140f; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:.2s;
+  }
+  .send-btn:hover{ transform:scale(1.05); }
+  .send-btn:disabled{ opacity:.4; cursor:not-allowed; transform:none; }
+  .chat-foot-note{ text-align:center; font-size:12px; color:var(--text-dim2); padding:12px 24px 20px; }
+
+  .suggestions{ display:flex; flex-wrap:wrap; gap:8px; padding:0 24px 18px; }
+  .sugg-btn{
+    font-size:13px; background:var(--panel-2); border:1px solid var(--line); color:var(--text-dim);
+    padding:8px 14px; border-radius:100px; cursor:pointer; transition:.2s;
+  }
+  .sugg-btn:hover{ border-color:var(--cyan); color:var(--cyan); }
+
+  /* ===== How it works ===== */
+  .how-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media(max-width:880px){ .how-grid{ grid-template-columns:1fr; } }
+  .how-card{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:30px; }
+  .how-card .idx{ font-family:'IBM Plex Mono',monospace; color:var(--cyan); font-size:13px; direction:ltr; margin-bottom:16px; }
+  .how-card h3{ font-size:19px; margin:0 0 10px; }
+  .how-card p{ color:var(--text-dim); font-size:14.5px; margin:0; }
+
+  footer{ border-top:1px solid var(--line); padding:40px 0; text-align:center; color:var(--text-dim2); font-size:13px; }
+  footer .fname{ color:var(--text-dim); font-weight:700; margin-bottom:8px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <div class="brand">
+      <svg class="logo-mark" width="40" height="40" viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="48" y2="48">
+            <stop offset="0" stop-color="#28e6c8"/>
+            <stop offset="1" stop-color="#ffb238"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 3L43 13.5V34.5L24 45L5 34.5V13.5L24 3Z" stroke="url(#lg1)" stroke-width="2.2"/>
+        <path d="M14 30V21L24 27L34 21V30" stroke="url(#lg1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 21L24 15L34 21" stroke="url(#lg1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+        <circle cx="24" cy="27" r="2.6" fill="#28e6c8"><animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/></circle>
+      </svg>
+      <div>
+        <div class="brand-name">مرشد</div>
+        <div class="brand-sub">BTEC IT · JORDAN</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#grades">الصفوف</a>
+      <a href="#chat">اسأل مرشد</a>
+      <a href="#how">كيف يعمل</a>
+    </nav>
+    <div class="grade-pill" id="gradePill"><span class="dot"></span><span id="gradePillText"></span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="circuit-bg" id="circuitBg"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="dot"></span> AI REFERENCE · ALIGNED WITH PEARSON BTEC SPEC</div>
+    <h1 class="hero-title">مرجعك الذكي في<br><span class="accent">تكنولوجيا المعلومات BTEC</span></h1>
+    <p class="hero-sub">مساعد ذكاء اصطناعي مبني على الكتب المعتمدة ومواصفات Pearson الرسمية، يجاوبك فورًا على أي سؤال من منهاج الصف العاشر والحادي عشر والتوجيهي — بأسلوب واضح، دقيق، وموثوق.</p>
+    <div class="hero-ctas">
+      <a href="#grades" class="btn btn-primary">ابدأ الآن — اختر صفك</a>
+      <a href="#how" class="btn btn-ghost">كيف يعمل مرشد؟</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>3</b><span>GRADE LEVELS</span></div>
+      <div class="stat"><b>17</b><span>BTEC UNITS</span></div>
+      <div class="stat"><b>24/7</b><span>AI SUPPORT</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="grades">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">STEP 01 — SELECT YOUR LEVEL</div>
+      <h2>اختر صفك الدراسي</h2>
+      <p>سيقوم مرشد بتخصيص إجاباته حسب وحدات ومعايير المستوى الذي تدرسه ضمن شهادة Pearson BTEC.</p>
+    </div>
+    <div class="grade-grid" id="gradeGrid"></div>
+
+    <div class="units-panel" id="unitsPanel">
+      <div class="units-scroller" id="unitsScroller"></div>
+    </div>
+  </div>
+</section>
+
+<section id="chat">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">STEP 02 — ASK ANYTHING</div>
+      <h2>اسأل مرشد</h2>
+      <p>اكتب سؤالك من أي وحدة، وسيجيبك مرشد بالاستناد إلى الكتاب المعتمد ومعايير المواصفة الرسمية.</p>
+    </div>
+
+    <div class="chat-shell">
+      <div class="chat-head">
+        <svg class="avatar" width="38" height="38" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="22" fill="#182541" stroke="#28e6c855"/>
+          <path d="M24 6L40 15V33L24 42L8 33V15L24 6Z" stroke="#28e6c8" stroke-width="1.8"/>
+          <circle cx="24" cy="24" r="3" fill="#28e6c8"/>
+        </svg>
+        <div>
+          <div class="who">مرشد</div>
+          <div class="status">● GROUNDED IN OFFICIAL SPEC</div>
+        </div>
+      </div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="suggestions" id="suggestions"></div>
+      <div class="chat-input-row">
+        <textarea id="chatInput" rows="1" placeholder="اكتب سؤالك هنا... مثال: ما الفرق بين الشبكة السلكية واللاسلكية؟"></textarea>
+        <button class="send-btn" id="sendBtn" aria-label="إرسال">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="chat-foot-note">مرشد مساعد تعليمي مساند، وقد يحتاج بعض الأحيان للمراجعة مع معلمك أو الكتاب المدرسي مباشرة.</div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">HOW MURSHID WORKS</div>
+      <h2>مبني على مصدرين رسميين فقط</h2>
+      <p>لا تخمين ولا معلومات عشوائية — كل إجابة تنطلق من محتوى معتمد.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="idx">01 / BOOKS</div>
+        <h3>الكتب المعتمدة</h3>
+        <p>محتوى كتاب Pearson BTEC International للصف العاشر (الجزء الأول والثاني)، والحادي عشر، والتوجيهي.</p>
+      </div>
+      <div class="how-card">
+        <div class="idx">02 / SPEC</div>
+        <h3>مواصفة Pearson الرسمية</h3>
+        <p>أهداف التعلم ومجالات المحتوى الرسمية لكل وحدة من مواصفتي المستوى 2 والمستوى 3 المعتمدتين في الأردن.</p>
+      </div>
+      <div class="how-card">
+        <div class="idx">03 / YOU</div>
+        <h3>إجابة مخصصة لك</h3>
+        <p>مرشد يحدد الوحدة المرتبطة بسؤالك تلقائيًا، ويشرح لك بأسلوب مبسط ودقيق مع الإشارة إلى مصدر الإجابة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">مرشد — BTEC IT · الأردن</div>
+    <div>مساعد تعليمي غير رسمي مبني على كتب ومواصفات Pearson BTEC، لدعم طلاب ومعلمي تكنولوجيا المعلومات في الأردن.</div>
+  </div>
+</footer>
+
+<script>
+const UNITS = [{"level": "L2", "grade": "العاشر", "unit_number": 1, "title": "استخدام تكنولوجيا المعلومات لدعم المعلومات والاتصالات في المؤسسات", "summary": "الهدف من هذه الوحدة هو تمك ن المتعلم ن من تطو ر فهم للطرق ال ي يمكن أن توفر   ا تكنولوجيا المعلومات قيمة للمنظمات والتفاعل مع أ حاب المص حة‪.", "intro": " ان للتطورات    تكنولوجيا المعلومات )‪ (ITتأث   كب   ع   الطر قة ال ي  عمل   ا المؤسسات‪    .ح ن  ان من الممكن اعتبار تكنولوجيا المعلومات منفصلة عن الأجزاء الأخرى من المؤسسة‪ ،تقوم المؤسسات الناجحة الآن بدمج أنظمة تكنولوجيا المعلومات    جميع جوانب أعمالها وعمليا  ا‪  .ساعد هذه الوحدة المتعلم ن ع   فهم الاستخدامات ا ختلفة لتكنولوجيا المعلومات    المؤسسات‪ ،وكيف يمكن أن  ساهم استخدامها الفعال    نجاح المؤسسة وتحسي  ا‪. أنواعا مختلفة من المؤسسات وتدرس كيف  ساعدها تكنولوجيا المعلومات ع   تلبية احتياجا  ا التنظيمية و كمال   هذه الوحدة‪ ،سوف  ستكشف ً وظائف الأعمال المش  كة بفعالية‪ .سوف  ستكشف القيمة ال ي توفرها تكنولوجيا المعلومات للمؤسسة وأ حاب المص حة الداخلي ن وا خارجي ن‪، وتدرس الطرق ال ي يتم   ا استخدام المعلومات من قبل مختلف أ حاب المص حة ‪ ،والنظر    أفضل طر قة لتقديم هذه المعلومات لهم لتحس ن المشاركة و ضافة قيمة إ   المؤسسة‪. سوف  ستجيب لسينار و وتخطط وتطور حملة إعلامية  س  دف أ حاب المص حة الداخلي ن وا خارجي ن‪.", "learning_aims": "   هذه الوحدة‪ ،سوف تتمكن من‪: )أ( اكتشاف كيف تل ي تكنولوجيا المعلومات احتياجات المؤسسات )ب( التخطيط  حملة إعلامية لمؤسسة محددة )ج( إ شاء حملة إعلامية لمؤسسة محددة‪."}, {"level": "L2", "grade": "العاشر", "unit_number": 2, "title": "نمذجة البيانات وجداول البيانات", "summary": "سوف يبحث المتعلمون    خصائص البيانات والمعلومات وكيف يمكن للمعلومات أن  ساعد المؤسسات    صنع القرار‪ .سيستخدمون طرق معا جة البيانات لإ شاء لوحة معلومات لتقديم واستخلاص النتائج من المعلومات‪.", "intro": "لاتخاذ القرارات‪ ،تجمع المؤسسات كميات هائلة من البيانات من مجموعة من المصادر ا ختلفة‪ .تحتاج المؤسسات إ   استخدام طرق جمع البيانات المناسبة لضمان جودة البيانات ال افية لتمك ن اتخاذ القرار‪ .يجب  عد ذلك تحو ل البيانات إ   معلومات لتصبح مفيدة‪. سوف  ستكشف المتعلمون طرق معا جة البيانات ا ختلفة ال ي يمكن استخدامها لتغي   طر قة تقديم البيانات‪ .سيقدم المتعلمون م خصات للبيانات المقدمة و قدمو  ا    لوحة معلومات  سمح للمؤسسات باتخاذ قرارات فعالة‪ .الأمر م  وك لمستخدم البيانات للنظر    المعلومات واستخلاص النتائج‪، لذا فإن كيفية تقديم المعلومات    المفتاح لضمان اتخاذ قرارات فعالة ودقيقة‪.    هذه الوحدة‪ ،سيدرس المتعلمون م  ات العرض ا ختلفة ال ي يمكن استخدامها لضمان فهم المعلومات بوضوح و طر قة موضوعية ح ى لا يتم تفس  ها  ش ل خاطئ‪.", "learning_aims": "   هذه الوحدة‪ ،سوف تتمكن من‪: )أ( فهم دور البيانات والمعلومات    المؤسسات )ب( إ شاء لوحة معلومات باستخدام أساليب معا جة البيانات )ج( راجع فعالية لوحة المعلومات لتوف   المعلومات"}, {"level": "L2", "grade": "العاشر", "unit_number": 4, "title": "مقدمة إلى شبكات الكمبيوتر", "summary": "تبحث هذه الوحدة الغرض من شب ات الكمبيوتر وم  ا  ا‪ ،و ستكشف كيفية تصميمها وتنفيذها واختبارها‪.", "intro": "ً  عد شب ات الكمبيوتر ً جزءا ً مهما من أعمالنا اليومية وحياتنا ال خصية ال ي  عت  ها معظم الناس ً أمرا مفروغا منھ‪ .بدون الشب ات‪ ،لن  عمل العديد من الأدوات والأنظمة ال ي  ستخدمها الشر ات والأفراد‪ :فلن نتمكن من تصفح الو ب أو إجراء م المات فيديو أو استخدام مجموعة متنوعة من الأجهزة مثل الهاتف الذ ي أو الكمبيوتر ا حمول للتواصل مع الأصدقاء والعائلة ع   الإن  نت أو استخدام أجهزة الألعاب‪ .يلعب الأمان ً دورا ً مهما    شب ات الكمبيوتر حيث تحتاج المؤسسات إ   ا حفاظ ع   أمان البيانات قدر الإم ان مع حماية أنظم  ا من ال  ديدات اليومية‪.    هذه الوحدة‪ ،ستقوم بالتحقيق    بيئة الشبكة وال  ديدات الأمنية ا ختلفة ال ي يمكن أن تواجهها‪ ،وسوف تدرس التقنيات ال ي يمكن استخدامها للدفاع عن بيئة الشبكة و التا   العمليات التجار ة للمؤسسة‪. ستقوم بتوصيل أنظمة الكمبيوتر والأجهزة ا حمولة لتطو ر بيئة الشبكة وستخت   الشبكة بدقة للتأكد من أ  ا  عمل  ش ل  حيح‪.", "learning_aims": "   هذه الوحدة‪ ،سوف تتمكن من‪: )أ( فهم بيئة شبكة الكمبيوتر و  ديدات الأمان )ب( تصميم شبكة كمبيوتر )ج( تنفيذ شبكة كمبيوتر واختبارها"}, {"level": "L2", "grade": "العاشر", "unit_number": 5, "title": "مقدمة إلى البرمجة", "summary": "يدرس المتعلمون الم  ات الرئيسية للغات ال  مجة لتطو ر واختبار حلول ال  مجيات‪.", "intro": "يمكن أن تمنحك القدرة ع   إ شاء حلول برمجية فرصة رائعة لمهنة متنوعة ومث  ة للاهتمام وصعبة لا يمكن أن يضاه  ا سوى عدد قليل من القطاعات المهنية الأخرى‪ .يقوم مطورو ال  امج أو المهندسون بتطو ر واختبار وصيانة برامج الكمبيوتر ال ي يمك  ا حل المشكلات أو تحس ن الإنتاجية‪. لإ شاء حلول برمجية ناجحة‪ ،يجب تطو ر مهارات جيدة    حل المشكلات والتفك   الإبدا  ‪.    هذه الوحدة‪ ،ستتعرف ع   نماذج ال  مجة ا ختلفة وكيفية كتابة التعليمات ال  مجية لتطو ر برنامج ناجح بلغة مختارة‪. سوف تقوم بتطو ر حل ال  نامج ا خاص بك للوفاء بموجز‪ .ستقوم باختبار ا حل ا خاص بك للوظائف وتحديد الأخطاء و صلاحها‪ .ستقوم بمراجعة برنامجك ال  ائي وتقييم التحسينات الممكنة‪. لا  عتمد هذه الوحدة ع   النظام الأسا ىي‪ ،و مكن استخدام مجموعة من بيئات تطو ر ال  امج‪.", "learning_aims": "   هذه الوحدة‪ ،سوف تتمكن من‪: )أ( فهم الم  ات الرئيسية لنماذج ال  مجة ا ختلفة )ب( تطو ر حل برنامج واختباره )ج( مراجعة حل ال  نامج"}, {"level": "L2", "grade": "العاشر", "unit_number": 6, "title": "مقدمة إلى الرسومات الرقمية والرسوم المتحركة", "summary": "سيقوم المتعلمون بتصميم و  شاء رسومات رقمية ورسوم متحركة استجابة لموجز العميل‪.", "intro": "ُ ستخدم الرسومات الرقمية والرسوم المتحركة    جميع المنتجات الرقمية ا حديثة ً تقر با لتحس ن المنتج وتلبية احتياجات المستخدم‪ .سواء  انت ال خصيات    لعبة كمبيوتر‪ ،أو واجهة تطبيق الهاتف الذ ي )التطبيق(‪ ،أو الرسوم البيانية المصممة لتوف   معلومات ع   موقع و ب‪ ،فإن الرسومات الرقمية والرسوم المتحركة تجعل المنتج أك   جاذبية للمستخدم و   حيو ة لنجاح المنتج‪.    هذه الوحدة‪ ،ستتعرف ع   مبادئ الرسومات والرسوم المتحركة‪ .سوف  ستكشف كيفية استخدام الرسومات    المواقف ا ختلفة‪ ،وكيف تؤثر الأنماط والم  ات وا خصائص ا ختلفة للرسومات ع   استخدامها وفعالي  ا‪. سوف تتعلم كيفية تصميم و  شاء وتحر ر الرسومات والرسوم المتحركة لتلبية المتطلبات ا حددة‪ ،وكيفية العمل بطر قة قانونية وأخلاقية عند إنتاج الرسومات لغرض محدد‪.", "learning_aims": "   هذه الوحدة‪ ،سوف تتمكن من‪: )أ( استكشاف استخدام الرسومات والرسوم المتحركة    المنتجات الرقمية )ب( تصميم الرسومات الرقمية والرسوم المتحركة لتلبية موجز العميل )ج( تطو ر الرسومات الرقمية والرسوم المتحركة لتلبية موجز العميل‪."}, {"level": "L2", "grade": "العاشر", "unit_number": 7, "title": "مقدمة إلى تطوير مواقع الويب", "summary": "يبحث المتعلمون    الم  ات الرئيسية لتطو ر موقع الو ب لتصميم موقع و ب وتطو ره واختباره‪.", "intro": "أساسيا    كيفية تواصل معظم المؤسسات والأفراد وممارسة الأعمال التجار ة‪ ،فإن إ شاء وصيانة مواقع الو ب  عد ً دورا ً ً عنصرا ً نظرا لأن الإن  نت يمثل ً مهما    العمل‪ .هناك طلب قوي    سوق العمل لمطوري مواقع الو ب ذوي المهارات التقنية والإبداعية المناسبة‪.    هذه الوحدة‪ ،ستقوم بالتحقيق    م  ات واستخدامات مواقع الو ب من خلال استكشاف الغرض م  ا ووظيف  ا    سياقات مختلفة‪ ،وكيفية تفاعل م ونا  ا وتطبيقا  ا المت املة مع  عضها البعض‪ .سوف تتعلم ً أيضا كيفية تصميم موقع و ب وتطو ره واختباره لتلبية الموجز ومتطلبات المستخدم ا حددة‪.", "learning_aims": "   هذه الوحدة‪ ،سوف تتمكن من‪: )أ( التعرف ع   استخدامات وم  ات مواقع الو ب‪. )ب( تصميم موقع و ب لتلبية متطلبات المستخدم‪. )ج( تطو ر واختبار موقع و ب لتلبية متطلبات المستخدم‪."}, {"level": "L2", "grade": "العاشر", "unit_number": 8, "title": "مقدمة لتطوير التطبيق", "summary": "يدرس المتعلمون الم  ات الرئيسية لتطو ر واختبار تطبيقات الهاتف ا حمول )التطبيقات(‪.", "intro": "أدى ظهور تكنولوجيا الهاتف ا حمول‪ ،وخاصة الهواتف الذكية والأجهزة اللوحية‪ ،إ   تنشيط سوق تطو ر ال  مجيات وتحو لھ‪ ،مع إنتاج عدد لا يح ىى من التطبيقات ً يوميا للإعلام أو التثقيف أو ال  فيھ ببساطة‪. ً    هذه الوحدة‪ ،ستكتشف كيفية تصميم التطبيق و  شائھ‪ ،عادة من خلال مز ج من تركيبات ال  مجة‪ .وسوف تركز ع   تقنيات واجهة ا جهاز المس  دف‪، بما    ذلك التعرف ع   الصوت والتحكم بالإيماءات‪ ،وع   الاستخدام ال حيح لمكتبات الطرف الثالث ال ي  ساعد    التطو ر‪.", "learning_aims": "   هذه الوحدة‪ ،سوف تتمكن من‪: )أ( التحقق من التطبيقات والأجهزة ا حمولة ً تطبيقا لتلبية المتطلبات ا حددة )ب( تصميم ً تطبيقا واختباره لتلبية المتطلبات ا حددة‪. )ج( تطو ر"}, {"level": "L2", "grade": "العاشر", "unit_number": 9, "title": "مقدمة إلى تصميم الألعاب", "summary": "سوف يبحث المتعلمون    م  ات ألعاب الكمبيوتر وكيفية تصميمها لتلبية توقعات المستخدم المقصود‪ .سيقوم المتعلمون بتصميم فكرة للعبة وال  و ج لها‪.", "intro": " عد تطو ر ألعاب الكمبيوتر صناعة كب  ة ومتنامية  غطي قطا   التكنولوجيا وال  فيھ‪ .من الألعاب العادية من قبل مطور ن مستقل ن يمكن لع  ا ع   هاتف ذ ي‪ ،إ   أحدث لعبة \"‪ \"Triple Aمتعددة اللاعب ن‪ ،إ  ا صناعة واسعة ومتنوعة ومر حة يمكن لمطوري الكمبيوتر الوصول إل  ا‪.    هذه الوحدة‪ ،سوف  ستكشف أساسيات تصميم ألعاب الكمبيوتر بما    ذلك كيفية توجيھ م  ات وتصميم اللعبة إ   جماه   محددة‪ ،والطرق ال ي يمكن من خلالها تلبية توقعات المستخدم ا حتمل‪ .سوف تفكر    التقنيات ذات الصلة وكيفية تأث  ها ع   تجر ة الألعاب‪. ستقوم بتطبيق المهارات التحليلية للتحقيق     عض الألعاب والتقنيات ا حالية من أجل تصميم فكرة اللعبة وال  و ج لها استجابة لموجز‪.", "learning_aims": "   هذه الوحدة‪ ،سوف تتمكن من‪: )أ( تحقق من كيفية تلبية ألعاب الكمبيوتر لتوقعات المستخدم ً )ب( تصميم لعبة كمبيوتر استجابة إ   موجز )ج( تقديم تصميمات ألعاب الكمبيوتر  جماه   مختلفة‪."}, {"level": "L3", "grade": "الحادي عشر", "unit_number": 1, "title": "أنظمة تكنولوجيا المعلومات - الاستراتيجية والإدارة والبنية الأساسية", "summary": "يدرس املتعلمون دور أنظمة الكمبيوتر واآلثار املترتبة على استخدامها في املواقف الشخصية واملهنية‪.", "intro": "رئيسيا في كل ما نقوم به ً تقريبا‪ .إنها تمنح ً مهما في العالم من حولنا‪ .فهي تلعب ً دورا دورا ًتلعب أنظمة تكنولوجيا املعلومات (‪ً )IT ً فرصا للوصول إلى السلع واملعلومات والخدمات من جميع أنحاء العالم إلى حد لم يكن ممكنا من قبل‪ .إن األفراد واملؤسسات ً شخصيا ومهنيا‪ً. ً امتالك فهم سليم لكيفية اختيار واستخدام أنظمة تكنولوجيا املعلومات املناسبة سيفيدك وسوف تستكشف العالقات بين األجهزة والبرامج التي تشكل نظام تكنولوجيا املعلومات‪ .وسوف تنظر إلى الطريقة التي تعمل بها األنظمة بشكل فردي وجماعي‪ ،باإلضافة إلى العالقة بين املستخدم والنظام‪ .وسوف تدرس القضايا املتعلقة باستخدام أنظمة تكنولوجيا املعلومات وتأثيرها على املؤسسات وأصحاب املصلحة‪ .ثم تستكشف كيف تمكن أنظمة تكنولوجيا املعلومات ً وعامليا‪. املؤسسات من الوصول إلى البيانات واملعلومات واملستخدمين ً محليا ً أساسيا لجميع مجاالت تكنولوجيا املعلومات‪ ،مما يدعم تقدمك في دورة التعليم العالي املتعلقة إن هذه الوحدة سوف تمنحك ً فهما ّ بتكنولوجيا املعلومات‪. أيضا تغطية جزئية للمحتوى من شهادة أساسيات ‪.Microsoft Azure Data توفر هذه الوحدة ً إلنجاز الواجب املحدد في هذه الوحدة‪ ،ستحتاج إلى االعتماد على تعلمك وتطبيقه عبر مجاالت املحتوى الرئيسية‪.", "learning_aims": "في هذه الوحدة‪ ،ستتمكن من التالي‪: (أ) اكتشاف كيف تلبي البنية األساسية لتكنولوجيا املعلومات احتياجات املؤسسات وأصحاب املصلحة (ب) فهم كيفية استخدام املؤسسات للبيانات واملعلومات (ج) وضع سياسات الستخدام تكنولوجيا املعلومات داخل املؤسسة‪."}, {"level": "L3", "grade": "التوجيهي", "unit_number": 4, "title": "البرمجة", "summary": "يدرس املتعلمون املفاهيم األساسية واآلثار املترتبة على لغات البرمجة لتصميم وتطوير واختبار برامج الكمبيوتر‪.", "intro": "يتزايد اعتماد املؤسسات واألفراد على الوظائف والخدمات التي تقدمها أجهزة الحوسبة مثل الهواتف الذكية واألجهزة اللوحية وأجهزة الكمبيوتر املحمولة وأجهزة الكمبيوتر املكتبية الشخصية‪ .ويمكنك االستفادة من برامج الحوسبة عند استخدام نظام إن فهم مفاهيم تصميم وتطوير تطبيقات البرامج عالية تشغيل أو برامج تطبيقية مثل معالجة النصوص وجداول البيانات‪َّ . مبرمجا‪ ،ستحتاج إلى فهم خصائص لغات البرمجة املختلفة من أجل ً ً أساسيا لضمان فعالية املنتجات‪ .وبصفتك الجودة ُيعد ً أمرا تحديد وتطبيق املنهجيات املناسبة لتلبية احتياجات العميل‪. تعتمد العديد من املؤسسات والشركات على برامج الكمبيوتر للمساعدة في تقديم املنتجات والخدمات‪ .تعمل املؤسسات والشركات (املعروفة ً غالبا باسم \"العمالء\") عن كثب مع املبرمجين للمساعدة في تصميم وبناء برامج الكمبيوتر التي تلبي متطلباتهم‪ .ومن أجل إكمال مهمة", "learning_aims": "في هذه الوحدة‪ ،ستتمكن من التالي‪: (أ) دراسة مهارات التفكير الحسابي ومبادئ البرمجة الحاسوبية (ب) تصميم حل برمجي لتلبية متطلبات العميل (ج)تطوير حل برمجي لتلبية متطلبات العميل‪."}, {"level": "L3", "grade": "الحادي عشر", "unit_number": 6, "title": "تطوير مواقع الويب", "summary": "يبحث املتعلمون في مبادئ تطوير مواقع الويب‪ .ويقومون بتصميم وتطوير موقع ويب باستخدام لغات البرمجة النصية‪.", "intro": "يتزايد اعتماد املؤسسات الدولية على مواقع الويب لخدمة العمالء‪ ،ولتوليد اإليرادات في بعض الحاالت‪ .ومع إنشاء املاليين من ً مطورا ملوقع الويب‪ ،يجب عليك يوميا‪ ،من املهم أن تكون مواقع الويب جذابة ومبتكرة ومرغوبة‪ .بصفتك صفحات الويب ً استخدام تقنيات متطورة لجذب اهتمام املستخدم ولضمان خدمة العمالء‪ .ولقد أصبحت البرمجة النصية التي ينطوي عليها تطوير مواقع الويب ً أمرا بالغ األهمية‪ ،لذا يحتاج مطورو مواقع الويب إلى فهم املهارات الالزمة واكتسابها إليجاد حلول ملجموعة متنوعة من السيناريوهات واملشكالت‪. في هذه الوحدة‪ ،ستقوم بمراجعة مواقع الويب الحالية ‪ -مع التعليق على تصميمها العام وفعاليتها‪ .ستستخدم لغات البرمجة النصية مثل )‪ Hypertext Markup Language (HTMLو)‪ Cascading Style Sheets (CSSو®‪ JavaScriptإلى جانب محرر نص وأخيرا‪ ،سوف تفكر في تصميم موقع الويب ووظائفه باستخدام عملية االختبار ً بسيط أو إحدى أدوات تطوير التطبيقات السريعة‪. واملراجعة‪. يحتاج العديد من مطوري البرامج وخبراء قواعد البيانات ومديري األنظمة إلى مهارات تطوير عميل الويب كجزء ال يتجزأ من مجموعة خبراتهم الشاملة‪ .ستعمل هذه الوحدة على إعدادك للعمل كمطور مواقع ويب أو كمتدرب منهي لتطوير مواقع الويب‪. وستفيدك الوحدة إذا كنت ترغب في االنتقال إلى التعليم العالي لتطوير دراستك‪.", "learning_aims": "في هذه الوحدة‪ ،ستتمكن من التالي‪: (أ) فهم مبادئ تطوير مواقع الويب (ب) تصميم موقع ويب لتلبية متطلبات العميل (ج)تطوير موقع ويب لتلبية متطلبات العميل‪."}, {"level": "L3", "grade": "الحادي عشر", "unit_number": 7, "title": "تطوير تطبيقات الأجهزة المحمولة", "summary": "ً مخصصا لالستخدام على األجهزة املحمولة‪. ً تطبيقا يستكشف املتعلمون تطبيقات األجهزة املحمولة وتصميماتها ويطورون", "intro": "ً يحمل ماليين األشخاص ً جهازا محموال ينافس قدرة العديد من أجهزة الكمبيوتر املكتبية‪ .وتؤدي هذه األجهزة مجموعة واسعة من الوظائف من خالل الجمع بين العديد من التقنيات املختلفة‪ .ومن أجل تطوير تطبيقات األجهزة املحمولة عالية الجودة‪ ،يجب أن خصيصا على األجهزة املحمولة وكيف يمكنك استغالل التقنيات املتاحة ً حاليا لضمان ً فهما لكيفية تصميمها للتشغيليكون لديك ً منتج نهائي فعال‪. ستدرس في هذه الوحدة تطبيقات األجهزة املحمولة‪ ،وكيفية استخدامها‪ ،وسبب إنشائها‪ ،واالختالفات بين األجهزة واآلثار املترتبة على إنشاء البرامج واستخدامها على األجهزة املحمولة‪ .سوف تدرس اعتبارات التصميم املتأصلة في تطبيقات األجهزة املحمولة وتصميم البرامج العامة‪ .ستقوم بتصميم وتطوير واختبار ومراجعة تطبيق أجهزة محمولة لتلبية مجموعة محددة من متطلبات العميل‪. مع وجود أكثر من مليون تطبيق على كل من TM‪ Apple App Storeومتجر TM‪ ،Google Playوالشعبية املتزايدة لألجهزة املحمولة التي تعمل بنظام التشغيل ®‪ ،Microsoft Windowsتتمتع صناعة تطوير تطبيقات األجهزة املحمولة بقدرة تنافسية عالية وتتوسع باستمرار‪ .تستخدم العديد من املؤسسات تطبيقات األجهزة املحمولة لدعم عملياتها بطريقة أو بأخرى‪ .ويعد تطوير تطبيقات األجهزة املحمولة مهارة مهمة ملطوري البرامج الذين يرغبون في االحتفاظ بميزتهم التنافسية‪ .تساعدك هذه الوحدة على التقدم إلى أساسا ملزيد من الدراسة لتصميم وتطوير تطبيقات وخدمات األجهزة املحمولة‪. دور تطوير التطبيقات وتمنحك ً", "learning_aims": "في هذه الوحدة‪ ،ستتمكن من التالي‪: (أ) دراسة تطبيقات األجهزة املحمولة واألجهزة املحمولة (ب) تصميم تطبيق جهاز محمول يستخدم وظائف الجهاز (ج)تطوير تطبيق جهاز محمول يستخدم وظائف الجهاز‪."}, {"level": "L3", "grade": "الحادي عشر", "unit_number": 8, "title": "تطوير ألعاب الكمبيوتر", "summary": "يبحث املتعلمون في صناعة ألعاب الكمبيوتر وتأثيرها على االتجاهات التكنولوجية واالجتماعية‪ .وسيقومون بتصميم وتطوير لعبة كمبيوتر لتلبية املتطلبات‪.", "intro": "عاما بعد عام حتى أصبحت صناعة بمليارات الدوالرات‪ .ومع انتشار أجهزة الحوسبة ومنصات تنمو صناعة ألعاب الكمبيوتر ً األلعاب واألجهزة املحمولة‪ ،ال يظهر هذا النمو أي عالمة على التباطؤ‪ .العديد من ألعاب الكمبيوتر عبارة عن منتجات ضخمة تضم مجموعة من األشخاص مثل املبرمجين وفناني الرسوم البيانية ورسامي الرسوم املتحركة ومصممي املستويات واملمثلين واملخرجين‪. ً مطورا لأللعاب‪ ،ستقوم بتحليل احتياجات العميل وفهم إمكانات وقيود حلول األلعاب املختلفة‪. وبصفتك في هذه الوحدة‪ ،سوف تبحث في التقنيات املستخدمة في صناعة ألعاب الكمبيوتر واآلثار املترتبة عليها بالنسبة للمستخدمين واملطورين واملؤسسات‪ .سوف تقوم بتحليل كيفية تأثير احتياجات املستخدم وتفضيالته على تصميم اللعبة وكيف تؤثر التقنيات املستهدفة على تصميم وتطوير لعبة كمبيوتر‪ً . أخيرا‪ ،ستقوم بتصميم وإنشاء ومراجعة لعبة كمبيوتر لتلبية املتطلبات والتفكير في املهارات والفهم املطبق أثناء عملية التصميم والتطوير‪. ستقوم بتطبيق املهارات التحليلية التي سيستخدمها أي مطور برامج للتحقيق في التقنيات املتاحة واالتجاهات الحالية من أجل تصميم وتطوير حلول برمجية مناسبة‪ .وستفيدك املهارات التي تكتسبها من خالل هذه الوحدة في تقدمك في العمل في صناعة ألعاب الكمبيوتر‪ ،كأدوار مطوري ألعاب الكمبيوتر ومطوري البرامج‪.", "learning_aims": "في هذه الوحدة‪ ،ستتمكن من التالي‪: (أ) التحقق من التقنيات املستخدمة في ألعاب الكمبيوتر (ب) تصميم لعبة كمبيوتر لتلبية متطلبات العميل (ج)تطوير لعبة كمبيوتر لتلبية متطلبات العميل‪."}, {"level": "L3", "grade": "التوجيهي", "unit_number": 9, "title": "إدارة مشاريع تكنولوجيا المعلومات", "summary": "يقوم املتعلمون بالتحقيق في مجموعة من مبادئ ومنهجيات إدارة املشاريع ويقومون بإدارة مشروع تكنولوجيا املعلومات \"املباشر\" أو \"املحاكى\" من البداية إلى النهاية‪.", "intro": "إدارة املشاريع هي فن تنسيق املوارد البشرية واآللية وحل املشكالت إلكمال مجموعة متفق عليها من األهداف و‪/أو تقديم الفوائد ً أساسيا‪. في فترة زمنية محددة وميزانية وجودة محددة‪ .يعد ضمان جودة مشاريع تكنولوجيا املعلومات في أي قطاع ً مطلبا في هذه الوحدة‪ ،سوف تبحث في مبادئ إدارة املشاريع ومنهجيات إدارة املشاريع املختلفة‪ ،كما هو مستخدم في قطاع تكنولوجيا املعلومات‪ .ستقوم بتسليم مشروع تكنولوجيا املعلومات باستخدام منهجية واحدة على األقل إلدارة املشروع وإكمال املراحل الخمس الرئيسية للمشروع‪ .وسوف تبدأ املشروع من خالل البحث عن مشكلة واستخدام مهاراتك اإلبداعية لتوليد مجموعة من الحلول‪ ،وإجراء دراسة جدوى لتحديد الحل املناسب وتحديد متطلبات املشروع‪ .ستقوم بمراحل التخطيط والتنفيذ واملراقبة والتحكم في املشروع‪ ،إما من خالل املحاكاة أو من خالل تنفيذ مشروع كبير كجزء من دورة ‪ ،BTECوالتي قد تنطوي على دمج عدة وحدات‪ .وستغلق املشروع من خالل تدبر نجاح نتيجة املشروع وأدائك الشخص ي‪. ستعدك املهارات التحليلية ومهارات حل املشكالت واملعرفة التي تكتسبها في هذه الوحدة للدخول إلى مرحلة التعليم العالي لدراسة مجموعة من الدرجات العلمية‪ .وستساعدك الوحدة عند دخول التدريب املنهي في قطاع تكنولوجيا املعلومات أو مكان العمل‪ ،مثل العمل مع مدير مشروع‪.", "learning_aims": "في هذه الوحدة‪ ،ستتمكن من التالي‪: (أ) التحقيق في مبادئ ومنهجيات إدارة مشاريع تكنولوجيا املعلومات على النحو املستخدم في القطاع (ب) تنفيذ إجراءات البداية ملشروع من مشاريع تكنولوجيا املعلومات (ج)التخطيط ملشروع تكنولوجيا املعلومات وتنفيذه ومراقبته والتحكم فيه‪ ،باستخدام منهجية مناسبة (د) إغالق املشروع من خالل التفكير في نجاح األداء الشخص ي ونتائج املشروع‪."}, {"level": "L3", "grade": "التوجيهي", "unit_number": 11, "title": "الأمن السيبراني وإدارة الحوادث", "summary": "يدرس املتعلمون تهديدات األمن السيبراني والثغرات‪ ،واألساليب املستخدمة لحماية األنظمة من التهديدات وكيفية التخطيط للحوادث األمنية وإدارتها‪.", "intro": "إن اعتمادنا املتزايد على أنظمة الكمبيوتر والبيانات التي تحتويها يجعلنا عرضة لهجمات مجرمي اإلنترنت وفقدان هذه األنظمة في ً تعقيدا للهجوم‪ ،ولذا من حالة وقوع حادث أو كارثة طبيعية‪ .مع تحسن أمن أنظمة تكنولوجيا املعلومات‪ ،يتم تطوير أساليب أكثر ً األهمية بمكان أن تضع املؤسسات خططا قوية للتعامل مع حوادث األمن السيبراني قبل وقوعها‪ .يتعين على جميع متخصص ي تكنولوجيا املعلومات اكتساب فهم جيد للتهديدات الحالية لألنظمة‪ ،وكيفية تطبيق أساليب الحماية املناسبة والفعالة وكيفية إدارة حوادث األمن السيبراني‪. تعمل البلدان في جميع أنحاء العالم على تسريع جهودها املبذولة نحو معالجة مخاطر األمن السيبراني على شبكات االتصاالت الخاصة بالسالمة العامة واملهام الحرجة‪ .في هذه الوحدة‪ ،ستدرس العديد من األنواع املختلفة لهجمات األمن السيبراني‪ ،والثغرات املوجودة في األنظمة املتصلة بالشبكة والتقنيات التي يمكن استخدامها للدفاع عن أنظمة املؤسسة املتصلة بالشبكة‪ .وستقوم بالتحقيق في التقنيات املستخدمة لتقييم املخاطر وطرق التخطيط للتعامل مع نتائج حادث األمن السيبراني واستعادة األنظمة فحصا للسيناريوهات وإجراء تقييمات املخاطر وإعداد خطط الحماية قبل حماية األنظمة ً بعد وقوع أي حادث‪ .كما ستجري املتصلة بالشبكة‪ .ستقوم ً أيضا بفحص األدلة من حوادث األمن السيبراني والوثائق األمنية ذات الصلة‪ ،وذلك باستخدام األدلة املقدمة بغرض تقديم توصيات للتحسين‪. مع تطور أنظمة تكنولوجيا املعلومات‪ ،هناك حاجة متزايدة ملتخصص ي تكنولوجيا املعلومات لحماية األنظمة املتصلة بالشبكة واملعلومات التي تحتوي عليها‪ ،مع توفير ميزات وفوائد محسنة للمؤسسات والعمالء واألفراد‪.", "learning_aims": "في هذه الوحدة‪ ،ستتمكن من التالي‪: (أ) فهم تهديدات األمن السيبراني وثغرات النظام وأساليب الحماية األمنية (ب) استكشاف اآلثار األمنية لألنظمة املتصلة بالشبكة (ج)وضع خطة حماية األمن السيبراني ملؤسسة محددة (د) فحص إجراءات جمع األدلة الجنائية بعد وقوع الحادث األمني‪."}, {"level": "L3", "grade": "الحادي عشر", "unit_number": 12, "title": "الدعم الفني لتكنولوجيا المعلومات والإدارة", "summary": "يقوم املتعلمون بالتحقيق في دعم وإدارة أنظمة تكنولوجيا املعلومات‪ ،وتنفيذ مهام الدعم وإعداد خطة الدعم واإلدارة‪ ،والتي تعد كلها ضرورية لعمل املؤسسات‪.", "intro": "سواء على صعيد املؤسسة أو على الجانبحيويا لألداء ًعنصرا ً ً يمثل الدعم الفني الفعال لتكنولوجيا املعلومات وإدارة األنظمة الفردي‪ .وتتطلب املؤسسات من أنظمة تكنولوجيا املعلومات الخاصة بها أن تعمل بأقص ى طاقتها وكفاءتها‪ ،إذ قد يؤدي أي توقف لهذه األنظمة إلى فقدان وقت العمل أو القدرة اإلنتاجية‪ً . وغالبا ما يفتقر األفراد العاملون في املؤسسات إلى الخبرة الفنية للحفاظ ً بشكل صحيح وفعال‪ ،ولهذا السبب يتم توظيف فرق الدعم للقيام بهذه املهمة نيابة عنهم‪. ٍ على أنظمتهم ستدرس في هذه الوحدة احتياجات الدعم واإلدارة وخصائص أنظمة تكنولوجيا املعلومات املستخدمة من قبل املؤسسات‪، ل ً ضروريا واألدوار الوظيفية املختلفة املعنية‪ .كما ستدرس التشريعات واللوائح املعمو بها وتحديد املجاالت التي يكون فيها الدعم لتوفير بيئة آمنة ومنتجة للموظفين‪ .وستقوم بتنفيذ سلسلة من أنشطة دعم تكنولوجيا املعلومات العملية على نظام ومجموعة من األجهزة‪ ،والتي يمكن أن تشمل إجراء تحديثات البرامج وتغيير حقوق وصول املستخدم‪ .وستقوم بمراقبة أداء النظام وتحسينه لتلبية متطلبات العميل‪ .كما ستتعلم عن السلوكيات املناسبة وتطبقها بغرض إكمال هذه األنشطة‪ً . أخيرا‪ ،ستقوم بإعداد خطة دعم وإدارة لنظام تكنولوجيا معلومات جديد‪. ستساعد هذه الوحدة في إعدادك للتقدم إلى التعليم العالي‪ ،وعلى وجه الخصوص ستعمل على تطوير مهارات االتصال وحل املشكالت والتخطيط‪ ،وهي العناصر التي يقدرها مزودو خدمات التعليم العالي‪ .كما أنها ستعدك للعمل في قطاع تكنولوجيا املعلومات أو للتدريب املنهي في مجال تكنولوجيا املعلومات‪.", "learning_aims": "في هذه الوحدة‪ ،ستتمكن من التالي‪: (أ) فحص دعم نظام تكنولوجيا املعلومات واحتياجات اإلدارة وخصائص املنظمات املختلفة‪ ،والتي تعتبر ضرورية لعملها (ب) تنفيذ أنشطة الدعم واإلدارة الروتينية على أنظمة تكنولوجيا املعلومات (ج) وضع خطة لدعم وإدارة نظام تكنولوجيا املعلومات الجديد باستخدام املعايير واألساليب املتبعة في القطاع‪."}, {"level": "L3", "grade": "التوجيهي", "unit_number": 21, "title": "مقدمة إلى الذكاء الاصطناعي (AI)", "summary": "سيستكشف املتعلمون تطبيقات الذكاء االصطناعي (‪ )AIوكيف يمكن استخدامه لحل املشكالت املعقدة‪.", "intro": "ً كان الذكاء االصطناعي (‪ )AIمجاال من مجاالت تكنولوجيا املعلومات تمت دراسته من قبل األكاديميين منذ األيام األولى ألجهزة الكمبيوتر‪ .ولكن في السنوات األخيرة فقط‪ ،وبسبب زيادة توافر األنظمة الرقمية‪ ،والزيادات الحاصلة في قوة الحوسبة والكمية ً الهائلة من البيانات‪ ،شهد الذكاء االصطناعي اعتم ًادا أوسع نطاقا‪ ،حيث يتم استخدام الذكاء االصطناعي من أنواع مختلفة اآلن في ً صوتيا ً سواء كان في صورة مساعدا العديد من أنظمة األعمال واألنظمة الشخصية املختلفة التي نتفاعل معها على أساس يومي‪ً . رقميا مثل ‪ Siriو‪ Cortanaو‪ ،Alexaأو توصيات مخصصة في موقع التجارة اإللكترونية‪ ،أو حتى فالتر الصور على كاميرا الهاتف ً الذكي‪ ،فقد ّ غير الذكاء االصطناعي الطريقة التي يمكن بها استخدام أجهزة الكمبيوتر‪. في هذه الوحدة‪ ،ستستكشف كيفية استخدام الذكاء االصطناعي في مختلف القطاعات لحل املشكالت واالسترشاد به في اتخاذ القرارات وتحسين األداء‪ .كما ستستكشف دور االستيراد الذي تلعبه البيانات في أنظمة الذكاء االصطناعي‪ ،وكيفية استخدام الخوارزميات املختلفة الستخالص معلومات مفيدة من البيانات‪ ،وكيف يمكن أيضا بجمع البيانات وإعدادها‪ ،وتطبيق موارد الحوسبة‪ ،لتطوير حل الذكاء االصطناعي لهذه األنظمة أن \"تتعلم\" بدورها‪ .وستقوم ً استجابة ملشكلة محددة‪. ستعمل هذه املهارات التحليلية ومهارات حل املشكالت واملعرفة التي تطورها في هذه الوحدة على تهيئتك للدخول إلى التعليم العالي لدراسة مجموعة من الدرجات العلمية‪ .وستساعدك هذه الوحدة ً أيضا على التقدم إلى التدريب املنهي في مجال تكنولوجيا املعلومات أو التوظيف‪.", "learning_aims": "في هذه الوحدة‪ ،سوف تتمكن من‪: (أ) التحقيق في استخدامات وتطبيقات الذكاء االصطناعي (ب) تخطيط حل الذكاء االصطناعي وإعداده لتلبية احتياجات محددة (ج)تطوير حل الذكاء االصطناعي للوفاء باحتياجات محددة‪."}];
+</script>
+<script>
+// ===================== Murshid — BTEC IT Jordan AI Assistant =====================
+
+// ⚠️ ضع هنا مفتاح Gemini المجاني الخاص بك من aistudio.google.com (راجع دليل النشر)
+const GEMINI_API_KEY = "AQ.Ab8RN6JC9z_SPLfW7_5qh4kDoOXqihDKHhu9VeTcosZI0nwiMA";
+const GEMINI_MODEL = "gemini-2.5-flash";
+
+const GRADES = [
+  {
+    id: "10",
+    label: "الصف العاشر",
+    sub: "Pearson BTEC — المستوى 2",
+    desc: "8 وحدات: وحدة إلزامية واحدة، ويختار الطالب 3 وحدات اختيارية على الأقل.",
+    hours: "60 GLH / وحدة",
+    unitCount: 8,
+    filter: u => u.level === "L2"
+  },
+  {
+    id: "11",
+    label: "الصف الحادي عشر",
+    sub: "Pearson BTEC — المستوى 3",
+    desc: "بداية مرحلة المستوى 3: أنظمة تكنولوجيا المعلومات، تطوير الويب والتطبيقات والألعاب، والدعم الفني.",
+    hours: "٥ وحدات",
+    unitCount: 5,
+    filter: u => u.level === "L3" && u.grade === "الحادي عشر"
+  },
+  {
+    id: "tawjihi",
+    label: "التوجيهي",
+    sub: "Pearson BTEC — المستوى 3",
+    desc: "استكمال المستوى 3: البرمجة، إدارة المشاريع، الأمن السيبراني، ومقدمة في الذكاء الاصطناعي.",
+    hours: "٤ وحدات",
+    unitCount: 4,
+    filter: u => u.level === "L3" && u.grade === "التوجيهي"
+  }
+];
+
+let currentGrade = null;
+let messages = [];
+let sending = false;
+
+// ---------------------------------------------------------------- Circuit BG
+
+function circuitBackground(){
+  const paths = [];
+  const rows = 6;
+  for(let i=0;i<rows;i++){
+    const y = 40 + i*70;
+    const dur = (7 + i*1.3).toFixed(1);
+    const dir = i % 2 === 0 ? "1" : "-1";
+    paths.push(`
+      <path id="cp${i}" d="M -100 ${y} L 250 ${y} L 320 ${y-40} L 620 ${y-40} L 690 ${y} L 1400 ${y}" stroke="#1c2f4a" stroke-width="1.4" fill="none"/>
+      <circle r="3.2" fill="#28e6c8">
+        <animateMotion dur="${dur}s" repeatCount="indefinite" keyPoints="${dir==='1'?'0;1':'1;0'}" keyTimes="0;1">
+          <mpath href="#cp${i}"/>
+        </animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" dur="${dur}s" repeatCount="indefinite"/>
+      </circle>`);
+  }
+  return `<svg width="100%" height="100%" viewBox="0 0 1200 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${paths.join("")}</svg>`;
+}
+
+// ---------------------------------------------------------------- Grade cards + units strip
+
+function renderGradeCards(){
+  const grid = document.getElementById("gradeGrid");
+  grid.innerHTML = GRADES.map((g, idx) => `
+    <div class="grade-card" data-id="${g.id}" tabindex="0" role="button" aria-pressed="false">
+      <div class="grade-num"><span>GRADE</span><span>${String(idx+1).padStart(2,"0")}</span></div>
+      <h3>${g.label}</h3>
+      <p class="desc">${g.desc}</p>
+      <div class="grade-meta">
+        <div>الوحدات<br><b>${g.unitCount}</b></div>
+        <div>المستوى<br><b>${g.sub.includes("2") ? "L2" : "L3"}</b></div>
+      </div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll(".grade-card").forEach(card => {
+    card.addEventListener("click", () => selectGrade(card.dataset.id));
+    card.addEventListener("keypress", e => { if(e.key === "Enter") selectGrade(card.dataset.id); });
+  });
+}
+
+function selectGrade(id){
+  currentGrade = GRADES.find(g => g.id === id);
+  document.querySelectorAll(".grade-card").forEach(c => {
+    c.classList.toggle("active", c.dataset.id === id);
+    c.setAttribute("aria-pressed", c.dataset.id === id ? "true" : "false");
+  });
+  const pill = document.getElementById("gradePill");
+  pill.classList.add("show");
+  document.getElementById("gradePillText").textContent = currentGrade.label;
+
+  renderUnitsStrip();
+  renderSuggestions();
+  saveState();
+
+  if(messages.length === 0){
+    pushMessage("assistant", `أهلًا فيك! أنا <b>مرشد</b> 👋 اخترت <b>${currentGrade.label}</b>. تقدر تسألني عن أي موضوع من وحدات هذا الصف، أو تضغط على إحدى الوحدات بالأسفل لأشرحها لك مباشرة.`);
+  }
+}
+
+function renderUnitsStrip(){
+  const panel = document.getElementById("unitsPanel");
+  const scroller = document.getElementById("unitsScroller");
+  if(!currentGrade){ panel.classList.remove("show"); return; }
+  const units = UNITS.filter(currentGrade.filter).sort((a,b)=>a.unit_number-b.unit_number);
+  scroller.innerHTML = units.map(u => `
+    <div class="unit-chip" data-num="${u.unit_number}" data-level="${u.level}" tabindex="0" role="button">
+      <div class="u-num">UNIT ${String(u.unit_number).padStart(2,"0")}</div>
+      <div class="u-title">${u.title}</div>
+    </div>
+  `).join("");
+  panel.classList.add("show");
+
+  scroller.querySelectorAll(".unit-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const u = UNITS.find(x => x.unit_number == chip.dataset.num && x.level === chip.dataset.level && currentGrade.filter(x));
+      const input = document.getElementById("chatInput");
+      input.value = `اشرح لي محتوى الوحدة ${u.unit_number}: ${u.title}`;
+      input.focus();
+      document.getElementById("chat").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+}
+
+function renderSuggestions(){
+  const box = document.getElementById("suggestions");
+  if(!currentGrade){ box.innerHTML = ""; return; }
+  const samples = {
+    "10": ["ما أهداف التعلم للوحدة 1؟", "وضح لي الفرق بين البيانات والمعلومات", "كيف أجهز حملة إعلامية للوحدة 1؟"],
+    "11": ["ما محتوى وحدة تطوير المواقع الإلكترونية؟", "اشرح لي البنية الأساسية لأنظمة تكنولوجيا المعلومات"],
+    "tawjihi": ["ما الفرق بين الفيروس والفدية في الأمن السيبراني؟", "لخص لي مراحل إدارة مشروع تكنولوجيا المعلومات", "ما هو التعلم الآلي في وحدة الذكاء الاصطناعي؟"]
+  };
+  box.innerHTML = (samples[currentGrade.id]||[]).map(s => `<button class="sugg-btn">${s}</button>`).join("");
+  box.querySelectorAll(".sugg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("chatInput").value = btn.textContent;
+      sendMessage();
+    });
+  });
+}
+
+// ---------------------------------------------------------------- Chat rendering
+
+function pushMessage(role, html, meta){
+  messages.push({role, html, meta});
+  renderMessages();
+  saveState();
+}
+
+function renderMessages(){
+  const body = document.getElementById("chatBody");
+  body.innerHTML = messages.map(m => `
+    <div class="msg ${m.role}">
+      <div class="bubble">${m.html}${m.meta ? `<span class="src-tag">${m.meta}</span>` : ""}</div>
+    </div>
+  `).join("");
+  body.scrollTop = body.scrollHeight;
+}
+
+function showTyping(){
+  const body = document.getElementById("chatBody");
+  const el = document.createElement("div");
+  el.className = "msg assistant";
+  el.id = "typingIndicator";
+  el.innerHTML = `<div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  body.appendChild(el);
+  body.scrollTop = body.scrollHeight;
+}
+function hideTyping(){
+  const el = document.getElementById("typingIndicator");
+  if(el) el.remove();
+}
+
+// ---------------------------------------------------------------- Retrieval
+
+function findRelevantUnits(query, grade){
+  const pool = grade ? UNITS.filter(grade.filter) : UNITS;
+  const stop = new Set(["من","في","على","إلى","عن","هل","ما","ماذا","كيف","الذي","التي","و","أو","لا","هذا","هذه","الى","انا","أنا","لي","انت","أنت"]);
+  const words = query.replace(/[؟!.,]/g," ").split(/\s+/).filter(w => w.length>1 && !stop.has(w));
+  const scored = pool.map(u => {
+    const hay = (u.title + " " + u.summary + " " + u.intro + " " + u.learning_aims);
+    let score = 0;
+    words.forEach(w => { if(hay.includes(w)) score += (u.title.includes(w) ? 3 : 1); });
+    return {u, score};
+  }).sort((a,b)=>b.score-a.score);
+  const top = scored.filter(s=>s.score>0).slice(0,3).map(s=>s.u);
+  return top.length ? top : pool.slice(0,2);
+}
+
+function buildSystemPrompt(query){
+  const relevant = findRelevantUnits(query, currentGrade);
+  const gradeLine = currentGrade
+    ? `الطالب/المعلم يستخدم الآن مستوى: ${currentGrade.label} (${currentGrade.sub}).`
+    : `لم يتم تحديد صف دراسي بعد، أجب بشكل عام وحاول معرفة الصف إذا كان مهمًا للإجابة.`;
+
+  const context = relevant.map(u => `
+--- الوحدة ${u.unit_number} (${u.level === "L2" ? "المستوى 2" : "المستوى 3"}): ${u.title} ---
+موجز الوحدة: ${u.summary}
+مقدمة الوحدة: ${u.intro}
+أهداف التعلم الرسمية: ${u.learning_aims}
+`).join("\n");
+
+  return `أنت "مرشد"، مساعد ذكاء اصطناعي تعليمي متخصص بمنهاج Pearson BTEC International في تكنولوجيا المعلومات في الأردن (المستوى 2 والمستوى 3)، موجّه لطلاب ومعلمي الصف العاشر والحادي عشر والتوجيهي.
+
+${gradeLine}
+
+لديك في الأسفل مقتطفات رسمية من مواصفة Pearson (موجز الوحدة، مقدمتها، وأهداف التعلم الرسمية) لأقرب وحدة أو وحدات لسؤال المستخدم. استخدمها كمرجع أساسي لضبط إجابتك مع المصطلحات والمعايير الرسمية:
+
+${context}
+
+تعليمات الأسلوب والمحتوى:
+- أجب دائمًا باللغة العربية الفصحى المبسطة، بأسلوب معلم ودود، واضح، ومشجّع، مناسب لطالب مدرسة.
+- اربط إجابتك، متى أمكن، برقم الوحدة وعنوانها وهدف التعلم المناسب (أ/ب/ج) من المقتطفات أعلاه.
+- إن كان السؤال يتجاوز ما هو متاح في المقتطفات، أجب بمعرفتك العامة الدقيقة في تكنولوجيا المعلومات، لكن نبّه بلطف أن هذا شرح عام تكميلي وينصح بمراجعته مع المعلم أو الكتاب المدرسي للتأكد من مطابقته الحرفية للمواصفة.
+- لا تختلق تفاصيل معايير تقييم (مثل نص معايير النجاح/الجدارة/التميز الحرفي) لم تُقدَّم لك أعلاه؛ اشرح المفهوم العام لهذه المعايير إذا سُئلت، ووجّه الطالب لكتابه أو معلمه للنص الدقيق.
+- نظّم الإجابات الطويلة بنقاط أو فقرات قصيرة (استخدم HTML بسيط: <p> و <ul><li> فقط، بدون Markdown وبدون علامات # أو **).
+- إن كان السؤال عامًا وغير متعلق بـ BTEC أو تكنولوجيا المعلومات، وجّه المستخدم بلطف لمجال تخصصك.
+- كن مختصرًا ومركّزًا، وتجنّب الحشو.`;
+}
+
+// ---------------------------------------------------------------- API call
+
+async function callClaude(userText){
+  const systemPrompt = buildSystemPrompt(userText);
+  const history = messages
+    .filter(m => m.role === "user" || m.role === "assistant")
+    .slice(-8)
+    .map(m => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.rawText || m.html.replace(/<[^>]+>/g," ") }]
+    }));
+  history.push({ role: "user", parts: [{ text: userText }] });
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: history
+    })
+  });
+
+  if(response.status === 429){
+    return "الموقع وصل للحد اليومي المجاني من الأسئلة حاليًا 🌙 حاول بعد قليل أو غدًا.";
+  }
+  if(!response.ok){
+    const errBody = await response.json().catch(() => ({}));
+    console.error(errBody);
+    throw new Error("API error " + response.status);
+  }
+  const data = await response.json();
+  const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim();
+  return text || "عذرًا، لم أتمكن من توليد إجابة الآن. حاول مرة أخرى.";
+}
+
+function textToSafeHTML(text){
+  // Model is instructed to return simple <p>/<ul><li> HTML; escape script tags just in case.
+  return text.replace(/<script/gi, "&lt;script");
+}
+
+async function sendMessage(){
+  if(sending) return;
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = "";
+  input.style.height = "auto";
+
+  const relevant = findRelevantUnits(text, currentGrade);
+  const tag = relevant[0] ? `UNIT ${relevant[0].unit_number} · ${relevant[0].level}` : null;
+
+  messages.push({role:"user", html: escapeHTML(text), rawText: text});
+  renderMessages();
+  saveState();
+
+  sending = true;
+  document.getElementById("sendBtn").disabled = true;
+  showTyping();
+
+  try{
+    const reply = await callClaude(text);
+    hideTyping();
+    pushMessage("assistant", textToSafeHTML(reply), tag);
+  }catch(err){
+    hideTyping();
+    pushMessage("assistant", "حدث خطأ أثناء الاتصال بالمساعد. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.");
+    console.error(err);
+  }finally{
+    sending = false;
+    document.getElementById("sendBtn").disabled = false;
+  }
+}
+
+function escapeHTML(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+// ---------------------------------------------------------------- Persistence (personal, per user)
+
+async function saveState(){
+  try{
+    await window.storage.set("murshid-session", JSON.stringify({
+      gradeId: currentGrade ? currentGrade.id : null,
+      messages
+    }), false);
+  }catch(e){ /* storage optional */ }
+}
+
+async function loadState(){
+  try{
+    const res = await window.storage.get("murshid-session", false);
+    if(res && res.value){
+      const data = JSON.parse(res.value);
+      if(data.gradeId){ selectGradeSilently(data.gradeId); }
+      if(data.messages && data.messages.length){
+        messages = data.messages;
+        renderMessages();
+      }
+    }
+  }catch(e){ /* no prior session */ }
+}
+
+function selectGradeSilently(id){
+  currentGrade = GRADES.find(g => g.id === id);
+  if(!currentGrade) return;
+  document.querySelectorAll(".grade-card").forEach(c => {
+    c.classList.toggle("active", c.dataset.id === id);
+  });
+  document.getElementById("gradePill").classList.add("show");
+  document.getElementById("gradePillText").textContent = currentGrade.label;
+  renderUnitsStrip();
+  renderSuggestions();
+}
+
+// ---------------------------------------------------------------- Init
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderGradeCards();
+  document.getElementById("circuitBg").innerHTML = circuitBackground();
+
+  const input = document.getElementById("chatInput");
+  input.addEventListener("keydown", e => {
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+  });
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 120) + "px";
+  });
+  document.getElementById("sendBtn").addEventListener("click", sendMessage);
+
+  loadState().then(() => {
+    if(messages.length === 0){
+      pushMessage("assistant", "أهلًا فيك 👋 أنا <b>مرشد</b>، مساعدك الذكي في منهاج BTEC لتكنولوجيا المعلومات. اختر صفك الدراسي من الأعلى لنبدأ، أو اسألني مباشرة!");
+    }
+  });
+});
+
+</script>
+</body>
+</html>
